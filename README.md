@@ -6,7 +6,8 @@ Bài lab môn CS336 – Truy vấn thông tin, Trường Đại học Công ngh�
 
 | STT | Họ và tên | MSSV |
 | --- | --- | --- |
-|     |           |      |
+| 1 | Nguyễn Minh Phú | 23521184 |
+| 2 | Nguyễn Tuấn Kiệt | 24520016 |
 
 ## Tổng quan hệ thống
 
