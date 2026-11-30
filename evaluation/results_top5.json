@@ -1,0 +1,1012 @@
+{
+  "model_id": "google/siglip2-base-patch16-224",
+  "dataset_dir": "data/CS336_Do_that_lac_50_anh",
+  "num_queries": 10,
+  "metrics": {
+    "tfidf": {
+      "hits": 10,
+      "hit_at_5": 1.0,
+      "mean_query_ms": 31.398310011718422
+    },
+    "siglip2": {
+      "hits": 10,
+      "hit_at_5": 1.0,
+      "mean_query_ms": 946.2070699897595
+    }
+  },
+  "queries": [
+    {
+      "query_id": "Q01",
+      "category_vi": "Bình nước",
+      "query_vi": "bình nước xanh dương trong suốt có vạch chia",
+      "relevant_ids": [
+        "I003"
+      ],
+      "rationale_vi": "I003 có thân xanh dương trong suốt và vạch chia dung tích màu trắng dọc thân.",
+      "top5": {
+        "tfidf": [
+          {
+            "rank": 1,
+            "id": "I003",
+            "score": 0.5478069489586093,
+            "is_relevant": true,
+            "category_vi": "Bình nước",
+            "caption_vi": "Bình nước xanh dương trong suốt, miệng rộng, nắp đen có vòng nối và thân có vạch chia dung tích."
+          },
+          {
+            "rank": 2,
+            "id": "I007",
+            "score": 0.2752593609864799,
+            "is_relevant": false,
+            "category_vi": "Bình nước",
+            "caption_vi": "Bình nước xanh lá trong suốt, có vòi uống nhô ra khỏi nắp và ống hút dài bên trong."
+          },
+          {
+            "rank": 3,
+            "id": "I027",
+            "score": 0.1968893200678471,
+            "is_relevant": false,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút nhựa trong suốt, dáng dẹt, có khóa kéo xanh dương ở mép trên."
+          },
+          {
+            "rank": 4,
+            "id": "I001",
+            "score": 0.18904903119592223,
+            "is_relevant": false,
+            "category_vi": "Bình nước",
+            "caption_vi": "Bình nước xanh dương bóng, có chữ Google màu trắng chạy dọc thân và nắp sẫm màu có lỗ xách."
+          },
+          {
+            "rank": 5,
+            "id": "I006",
+            "score": 0.18180342418222045,
+            "is_relevant": false,
+            "category_vi": "Bình nước",
+            "caption_vi": "Bình nước đỏ trong suốt, nắp trắng và nhãn Nalgene nhỏ ở phía trên thân."
+          }
+        ],
+        "siglip2": [
+          {
+            "rank": 1,
+            "id": "I003",
+            "score": 0.14335091412067413,
+            "is_relevant": true,
+            "category_vi": "Bình nước",
+            "caption_vi": "Bình nước xanh dương trong suốt, miệng rộng, nắp đen có vòng nối và thân có vạch chia dung tích."
+          },
+          {
+            "rank": 2,
+            "id": "I001",
+            "score": 0.10125815868377686,
+            "is_relevant": false,
+            "category_vi": "Bình nước",
+            "caption_vi": "Bình nước xanh dương bóng, có chữ Google màu trắng chạy dọc thân và nắp sẫm màu có lỗ xách."
+          },
+          {
+            "rank": 3,
+            "id": "I002",
+            "score": 0.08334316313266754,
+            "is_relevant": false,
+            "category_vi": "Bình nước",
+            "caption_vi": "Bình nước xanh dương dáng trụ cao, nắp cùng màu. Dọc thân có chữ WIKIMANIA SINGAPORE và họa tiết nhỏ nhiều màu."
+          },
+          {
+            "rank": 4,
+            "id": "I007",
+            "score": 0.08262764662504196,
+            "is_relevant": false,
+            "category_vi": "Bình nước",
+            "caption_vi": "Bình nước xanh lá trong suốt, có vòi uống nhô ra khỏi nắp và ống hút dài bên trong."
+          },
+          {
+            "rank": 5,
+            "id": "I006",
+            "score": 0.07598702609539032,
+            "is_relevant": false,
+            "category_vi": "Bình nước",
+            "caption_vi": "Bình nước đỏ trong suốt, nắp trắng và nhãn Nalgene nhỏ ở phía trên thân."
+          }
+        ]
+      },
+      "query_ms": {
+        "tfidf": 252.07760004559532,
+        "siglip2": 1026.4852999825962
+      }
+    },
+    {
+      "query_id": "Q02",
+      "category_vi": "Bình nước",
+      "query_vi": "bình nước nhựa trong suốt có ống hút bên trong",
+      "relevant_ids": [
+        "I007",
+        "I008"
+      ],
+      "rationale_vi": "I007 có thân nhựa xanh lá trong và thấy rõ ống hút xanh. I008 có thân nhựa hồng trong và thấy ống hút màu nhạt kéo xuống gần đáy.",
+      "top5": {
+        "tfidf": [
+          {
+            "rank": 1,
+            "id": "I007",
+            "score": 0.5146994377538001,
+            "is_relevant": true,
+            "category_vi": "Bình nước",
+            "caption_vi": "Bình nước xanh lá trong suốt, có vòi uống nhô ra khỏi nắp và ống hút dài bên trong."
+          },
+          {
+            "rank": 2,
+            "id": "I027",
+            "score": 0.25522887539976963,
+            "is_relevant": false,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút nhựa trong suốt, dáng dẹt, có khóa kéo xanh dương ở mép trên."
+          },
+          {
+            "rank": 3,
+            "id": "I039",
+            "score": 0.2046070927175526,
+            "is_relevant": false,
+            "category_vi": "Dù",
+            "caption_vi": "Dù có tán nhựa trong suốt, tay cầm cong màu trắng và các nan mảnh nhìn thấy qua tán."
+          },
+          {
+            "rank": 4,
+            "id": "I006",
+            "score": 0.19906695370921174,
+            "is_relevant": false,
+            "category_vi": "Bình nước",
+            "caption_vi": "Bình nước đỏ trong suốt, nắp trắng và nhãn Nalgene nhỏ ở phía trên thân."
+          },
+          {
+            "rank": 5,
+            "id": "I008",
+            "score": 0.195018523259202,
+            "is_relevant": true,
+            "category_vi": "Bình nước",
+            "caption_vi": "Bình nước hồng trong suốt, dáng cao và hẹp, nắp hồng có vòi uống nhô sang một bên."
+          }
+        ],
+        "siglip2": [
+          {
+            "rank": 1,
+            "id": "I007",
+            "score": 0.1007397323846817,
+            "is_relevant": true,
+            "category_vi": "Bình nước",
+            "caption_vi": "Bình nước xanh lá trong suốt, có vòi uống nhô ra khỏi nắp và ống hút dài bên trong."
+          },
+          {
+            "rank": 2,
+            "id": "I008",
+            "score": 0.09016472101211548,
+            "is_relevant": true,
+            "category_vi": "Bình nước",
+            "caption_vi": "Bình nước hồng trong suốt, dáng cao và hẹp, nắp hồng có vòi uống nhô sang một bên."
+          },
+          {
+            "rank": 3,
+            "id": "I003",
+            "score": 0.06970826536417007,
+            "is_relevant": false,
+            "category_vi": "Bình nước",
+            "caption_vi": "Bình nước xanh dương trong suốt, miệng rộng, nắp đen có vòng nối và thân có vạch chia dung tích."
+          },
+          {
+            "rank": 4,
+            "id": "I006",
+            "score": 0.06770943850278854,
+            "is_relevant": false,
+            "category_vi": "Bình nước",
+            "caption_vi": "Bình nước đỏ trong suốt, nắp trắng và nhãn Nalgene nhỏ ở phía trên thân."
+          },
+          {
+            "rank": 5,
+            "id": "I001",
+            "score": 0.05327167361974716,
+            "is_relevant": false,
+            "category_vi": "Bình nước",
+            "caption_vi": "Bình nước xanh dương bóng, có chữ Google màu trắng chạy dọc thân và nắp sẫm màu có lỗ xách."
+          }
+        ]
+      },
+      "query_ms": {
+        "tfidf": 5.177500017452985,
+        "siglip2": 543.8925999915227
+      }
+    },
+    {
+      "query_id": "Q03",
+      "category_vi": "Balo",
+      "query_vi": "balo kẻ ô vuông màu đỏ xám đen",
+      "relevant_ids": [
+        "I018"
+      ],
+      "rationale_vi": "I018 có họa tiết ô vuông xen kẽ màu đỏ, xám và đen trên mặt balo.",
+      "top5": {
+        "tfidf": [
+          {
+            "rank": 1,
+            "id": "I018",
+            "score": 0.5211822589289516,
+            "is_relevant": true,
+            "category_vi": "Balo",
+            "caption_vi": "Balo kẻ ô vuông đỏ, xám và đen, có nhiều ngăn khóa kéo với viền xám sáng."
+          },
+          {
+            "rank": 2,
+            "id": "I020",
+            "score": 0.17751734319578225,
+            "is_relevant": false,
+            "category_vi": "Balo",
+            "caption_vi": "Balo đỏ trơn, có quai xách phía trên và túi trước màu đỏ với một dải xám gần đáy."
+          },
+          {
+            "rank": 3,
+            "id": "I011",
+            "score": 0.1047423791695786,
+            "is_relevant": false,
+            "category_vi": "Balo",
+            "caption_vi": "Balo xám phối đen, có dải màu sáng chạy dọc giữa mặt trước và quai xách đen ở trên."
+          },
+          {
+            "rank": 4,
+            "id": "I015",
+            "score": 0.08243614575498852,
+            "is_relevant": false,
+            "category_vi": "Balo",
+            "caption_vi": "Balo xanh dương có viền khóa kéo đen, lớp lót xám sáng và các túi nhỏ ở mặt trong."
+          },
+          {
+            "rank": 5,
+            "id": "I017",
+            "score": 0.08201657607780055,
+            "is_relevant": false,
+            "category_vi": "Balo",
+            "caption_vi": "Balo đỏ có túi trước xanh đậm, viền khóa kéo đỏ và chữ Champion màu trắng."
+          }
+        ],
+        "siglip2": [
+          {
+            "rank": 1,
+            "id": "I018",
+            "score": 0.12318858504295349,
+            "is_relevant": true,
+            "category_vi": "Balo",
+            "caption_vi": "Balo kẻ ô vuông đỏ, xám và đen, có nhiều ngăn khóa kéo với viền xám sáng."
+          },
+          {
+            "rank": 2,
+            "id": "I020",
+            "score": 0.09236139059066772,
+            "is_relevant": false,
+            "category_vi": "Balo",
+            "caption_vi": "Balo đỏ trơn, có quai xách phía trên và túi trước màu đỏ với một dải xám gần đáy."
+          },
+          {
+            "rank": 3,
+            "id": "I016",
+            "score": 0.06520663946866989,
+            "is_relevant": false,
+            "category_vi": "Balo",
+            "caption_vi": "Balo xanh lá sáng phối đen, mặt trước có hai dây đai đen nằm ngang, mỗi đai có một khóa cài."
+          },
+          {
+            "rank": 4,
+            "id": "I013",
+            "score": 0.062284767627716064,
+            "is_relevant": false,
+            "category_vi": "Balo",
+            "caption_vi": "Balo xám dáng chữ nhật, có hai ngăn khóa kéo ở mặt trước và chữ BARO màu trắng gần đáy."
+          },
+          {
+            "rank": 5,
+            "id": "I014",
+            "score": 0.06157993897795677,
+            "is_relevant": false,
+            "category_vi": "Balo",
+            "caption_vi": "Balo có nửa trên in họa tiết nhiều màu trên nền sẫm, nửa dưới là túi nâu chần chỉ hình thoi."
+          }
+        ]
+      },
+      "query_ms": {
+        "tfidf": 6.277800013776869,
+        "siglip2": 262.84250000026077
+      }
+    },
+    {
+      "query_id": "Q04",
+      "category_vi": "Balo",
+      "query_vi": "cặp màu xanh lá phối đen có hai dây đai khóa cài ngang mặt trước",
+      "relevant_ids": [
+        "I016"
+      ],
+      "rationale_vi": "I016 có mặt trước xanh lá, viền đen và hai dây đai đen có khóa cài chạy ngang mặt trước.",
+      "top5": {
+        "tfidf": [
+          {
+            "rank": 1,
+            "id": "I016",
+            "score": 0.6432661001872939,
+            "is_relevant": true,
+            "category_vi": "Balo",
+            "caption_vi": "Balo xanh lá sáng phối đen, mặt trước có hai dây đai đen nằm ngang, mỗi đai có một khóa cài."
+          },
+          {
+            "rank": 2,
+            "id": "I011",
+            "score": 0.21816596307087754,
+            "is_relevant": false,
+            "category_vi": "Balo",
+            "caption_vi": "Balo xám phối đen, có dải màu sáng chạy dọc giữa mặt trước và quai xách đen ở trên."
+          },
+          {
+            "rank": 3,
+            "id": "I013",
+            "score": 0.16081005931259712,
+            "is_relevant": false,
+            "category_vi": "Balo",
+            "caption_vi": "Balo xám dáng chữ nhật, có hai ngăn khóa kéo ở mặt trước và chữ BARO màu trắng gần đáy."
+          },
+          {
+            "rank": 4,
+            "id": "I028",
+            "score": 0.15087780646623467,
+            "is_relevant": false,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút phối màu cam và xanh sẫm, mặt trước có chữ STAR lớn cùng các sọc màu nhạt ở hai bên."
+          },
+          {
+            "rank": 5,
+            "id": "I023",
+            "score": 0.11464542189430899,
+            "is_relevant": false,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút vải xanh ngả vàng, dáng dài, có hai tai vải nhỏ ở hai đầu khóa kéo."
+          }
+        ],
+        "siglip2": [
+          {
+            "rank": 1,
+            "id": "I016",
+            "score": 0.1323288381099701,
+            "is_relevant": true,
+            "category_vi": "Balo",
+            "caption_vi": "Balo xanh lá sáng phối đen, mặt trước có hai dây đai đen nằm ngang, mỗi đai có một khóa cài."
+          },
+          {
+            "rank": 2,
+            "id": "I019",
+            "score": 0.05366810783743858,
+            "is_relevant": false,
+            "category_vi": "Balo",
+            "caption_vi": "Balo nền sáng, mặt trước có các hàng họa tiết nhỏ sẫm màu lặp lại và khóa kéo đen gần phía trên."
+          },
+          {
+            "rank": 3,
+            "id": "I013",
+            "score": 0.04687018692493439,
+            "is_relevant": false,
+            "category_vi": "Balo",
+            "caption_vi": "Balo xám dáng chữ nhật, có hai ngăn khóa kéo ở mặt trước và chữ BARO màu trắng gần đáy."
+          },
+          {
+            "rank": 4,
+            "id": "I020",
+            "score": 0.04664608836174011,
+            "is_relevant": false,
+            "category_vi": "Balo",
+            "caption_vi": "Balo đỏ trơn, có quai xách phía trên và túi trước màu đỏ với một dải xám gần đáy."
+          },
+          {
+            "rank": 5,
+            "id": "I011",
+            "score": 0.03631385788321495,
+            "is_relevant": false,
+            "category_vi": "Balo",
+            "caption_vi": "Balo xám phối đen, có dải màu sáng chạy dọc giữa mặt trước và quai xách đen ở trên."
+          }
+        ]
+      },
+      "query_ms": {
+        "tfidf": 2.37360002938658,
+        "siglip2": 261.5982000133954
+      }
+    },
+    {
+      "query_id": "Q05",
+      "category_vi": "Hộp bút",
+      "query_vi": "túi đựng bút bằng nhựa trong suốt có khóa kéo màu xanh dương",
+      "relevant_ids": [
+        "I027"
+      ],
+      "rationale_vi": "I027 là túi nhựa trong suốt có đường khóa kéo xanh dương ở mép trên.",
+      "top5": {
+        "tfidf": [
+          {
+            "rank": 1,
+            "id": "I027",
+            "score": 0.4391567431981384,
+            "is_relevant": true,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút nhựa trong suốt, dáng dẹt, có khóa kéo xanh dương ở mép trên."
+          },
+          {
+            "rank": 2,
+            "id": "I015",
+            "score": 0.18912313361056726,
+            "is_relevant": false,
+            "category_vi": "Balo",
+            "caption_vi": "Balo xanh dương có viền khóa kéo đen, lớp lót xám sáng và các túi nhỏ ở mặt trong."
+          },
+          {
+            "rank": 3,
+            "id": "I039",
+            "score": 0.18436333720798617,
+            "is_relevant": false,
+            "category_vi": "Dù",
+            "caption_vi": "Dù có tán nhựa trong suốt, tay cầm cong màu trắng và các nan mảnh nhìn thấy qua tán."
+          },
+          {
+            "rank": 4,
+            "id": "I026",
+            "score": 0.166651675394935,
+            "is_relevant": false,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút gỗ màu nâu, dài và hẹp, có nắp trượt và các rãnh đựng bút."
+          },
+          {
+            "rank": 5,
+            "id": "I007",
+            "score": 0.16121845232173612,
+            "is_relevant": false,
+            "category_vi": "Bình nước",
+            "caption_vi": "Bình nước xanh lá trong suốt, có vòi uống nhô ra khỏi nắp và ống hút dài bên trong."
+          }
+        ],
+        "siglip2": [
+          {
+            "rank": 1,
+            "id": "I027",
+            "score": 0.10208092629909515,
+            "is_relevant": true,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút nhựa trong suốt, dáng dẹt, có khóa kéo xanh dương ở mép trên."
+          },
+          {
+            "rank": 2,
+            "id": "I021",
+            "score": 0.0859748050570488,
+            "is_relevant": false,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút vải nền xanh đậm, có họa tiết đồ dùng học tập nhiều màu và khóa kéo đỏ."
+          },
+          {
+            "rank": 3,
+            "id": "I023",
+            "score": 0.07415585219860077,
+            "is_relevant": false,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút vải xanh ngả vàng, dáng dài, có hai tai vải nhỏ ở hai đầu khóa kéo."
+          },
+          {
+            "rank": 4,
+            "id": "I022",
+            "score": 0.06418828666210175,
+            "is_relevant": false,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút dáng dài màu hồng tím, có khóa kéo sẫm màu chạy dọc thân."
+          },
+          {
+            "rank": 5,
+            "id": "I028",
+            "score": 0.057766519486904144,
+            "is_relevant": false,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút phối màu cam và xanh sẫm, mặt trước có chữ STAR lớn cùng các sọc màu nhạt ở hai bên."
+          }
+        ]
+      },
+      "query_ms": {
+        "tfidf": 3.0218999600037932,
+        "siglip2": 289.62990001309663
+      }
+    },
+    {
+      "query_id": "Q06",
+      "category_vi": "Hộp bút",
+      "query_vi": "bóp viết màu xanh đậm phối cam có chữ STAR màu đỏ ở giữa",
+      "relevant_ids": [
+        "I028"
+      ],
+      "rationale_vi": "I028 có thân xanh đậm, dải cam phía trên và chữ STAR màu đỏ ở giữa mặt trước.",
+      "top5": {
+        "tfidf": [
+          {
+            "rank": 1,
+            "id": "I028",
+            "score": 0.3111071731584189,
+            "is_relevant": true,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút phối màu cam và xanh sẫm, mặt trước có chữ STAR lớn cùng các sọc màu nhạt ở hai bên."
+          },
+          {
+            "rank": 2,
+            "id": "I017",
+            "score": 0.19707313335749754,
+            "is_relevant": false,
+            "category_vi": "Balo",
+            "caption_vi": "Balo đỏ có túi trước xanh đậm, viền khóa kéo đỏ và chữ Champion màu trắng."
+          },
+          {
+            "rank": 3,
+            "id": "I021",
+            "score": 0.13771544846661427,
+            "is_relevant": false,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút vải nền xanh đậm, có họa tiết đồ dùng học tập nhiều màu và khóa kéo đỏ."
+          },
+          {
+            "rank": 4,
+            "id": "I033",
+            "score": 0.13263730089751044,
+            "is_relevant": false,
+            "category_vi": "Dù",
+            "caption_vi": "Dù có tán màu cam trơn, các múi cùng màu, chính giữa có một chóp nhỏ."
+          },
+          {
+            "rank": 5,
+            "id": "I037",
+            "score": 0.12534892440509118,
+            "is_relevant": false,
+            "category_vi": "Dù",
+            "caption_vi": "Dù có tán chia múi đỏ xen tím đậm, trên một múi đỏ có chữ London 2012."
+          }
+        ],
+        "siglip2": [
+          {
+            "rank": 1,
+            "id": "I028",
+            "score": 0.18936660885810852,
+            "is_relevant": true,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút phối màu cam và xanh sẫm, mặt trước có chữ STAR lớn cùng các sọc màu nhạt ở hai bên."
+          },
+          {
+            "rank": 2,
+            "id": "I021",
+            "score": 0.1313355714082718,
+            "is_relevant": false,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút vải nền xanh đậm, có họa tiết đồ dùng học tập nhiều màu và khóa kéo đỏ."
+          },
+          {
+            "rank": 3,
+            "id": "I030",
+            "score": 0.07567097991704941,
+            "is_relevant": false,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút đen có khóa kéo quanh viền, bên trong chia thành hai nửa với dây thun giữ bút."
+          },
+          {
+            "rank": 4,
+            "id": "I022",
+            "score": 0.07153825461864471,
+            "is_relevant": false,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút dáng dài màu hồng tím, có khóa kéo sẫm màu chạy dọc thân."
+          },
+          {
+            "rank": 5,
+            "id": "I023",
+            "score": 0.07093671709299088,
+            "is_relevant": false,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút vải xanh ngả vàng, dáng dài, có hai tai vải nhỏ ở hai đầu khóa kéo."
+          }
+        ]
+      },
+      "query_ms": {
+        "tfidf": 4.994200018700212,
+        "siglip2": 901.8508999724872
+      }
+    },
+    {
+      "query_id": "Q07",
+      "category_vi": "Dù",
+      "query_vi": "ô màu đỏ có tay cầm móc cong",
+      "relevant_ids": [
+        "I031",
+        "I032"
+      ],
+      "rationale_vi": "I031 là ô đỏ đang mở với tay cầm gỗ cong. I032 là ô đỏ gấp lại có tay cầm móc cong màu đỏ.",
+      "top5": {
+        "tfidf": [
+          {
+            "rank": 1,
+            "id": "I032",
+            "score": 0.36141874824638087,
+            "is_relevant": true,
+            "category_vi": "Dù",
+            "caption_vi": "Dù đỏ có tay cầm cong hình chữ J cùng màu với vải, đầu dù có chóp nhọn màu bạc."
+          },
+          {
+            "rank": 2,
+            "id": "I039",
+            "score": 0.19946096680645295,
+            "is_relevant": false,
+            "category_vi": "Dù",
+            "caption_vi": "Dù có tán nhựa trong suốt, tay cầm cong màu trắng và các nan mảnh nhìn thấy qua tán."
+          },
+          {
+            "rank": 3,
+            "id": "I034",
+            "score": 0.1392275159794797,
+            "is_relevant": false,
+            "category_vi": "Dù",
+            "caption_vi": "Dù có tán nền sáng phủ chấm bi nhỏ nhiều màu, nan sẫm và tay cầm màu nhạt có dây đeo."
+          },
+          {
+            "rank": 4,
+            "id": "I020",
+            "score": 0.1323298444310089,
+            "is_relevant": false,
+            "category_vi": "Balo",
+            "caption_vi": "Balo đỏ trơn, có quai xách phía trên và túi trước màu đỏ với một dải xám gần đáy."
+          },
+          {
+            "rank": 5,
+            "id": "I036",
+            "score": 0.13101102599936565,
+            "is_relevant": false,
+            "category_vi": "Dù",
+            "caption_vi": "Dù gấp họa tiết rằn ri xanh nâu, tay cầm có nút bấm đỏ và bao đựng cùng họa tiết."
+          }
+        ],
+        "siglip2": [
+          {
+            "rank": 1,
+            "id": "I031",
+            "score": 0.13342638313770294,
+            "is_relevant": true,
+            "category_vi": "Dù",
+            "caption_vi": "Dù đỏ trơn, cán dài màu nâu và có đầu nhọn nhô lên ở đỉnh tán."
+          },
+          {
+            "rank": 2,
+            "id": "I032",
+            "score": 0.12439875304698944,
+            "is_relevant": true,
+            "category_vi": "Dù",
+            "caption_vi": "Dù đỏ có tay cầm cong hình chữ J cùng màu với vải, đầu dù có chóp nhọn màu bạc."
+          },
+          {
+            "rank": 3,
+            "id": "I033",
+            "score": 0.0955878496170044,
+            "is_relevant": false,
+            "category_vi": "Dù",
+            "caption_vi": "Dù có tán màu cam trơn, các múi cùng màu, chính giữa có một chóp nhỏ."
+          },
+          {
+            "rank": 4,
+            "id": "I034",
+            "score": 0.07787944376468658,
+            "is_relevant": false,
+            "category_vi": "Dù",
+            "caption_vi": "Dù có tán nền sáng phủ chấm bi nhỏ nhiều màu, nan sẫm và tay cầm màu nhạt có dây đeo."
+          },
+          {
+            "rank": 5,
+            "id": "I037",
+            "score": 0.0715334415435791,
+            "is_relevant": false,
+            "category_vi": "Dù",
+            "caption_vi": "Dù có tán chia múi đỏ xen tím đậm, trên một múi đỏ có chữ London 2012."
+          }
+        ]
+      },
+      "query_ms": {
+        "tfidf": 11.989000020548701,
+        "siglip2": 934.5377999707125
+      }
+    },
+    {
+      "query_id": "Q08",
+      "category_vi": "Dù",
+      "query_vi": "dù nền trắng có chấm bi nhỏ nhiều màu",
+      "relevant_ids": [
+        "I034"
+      ],
+      "rationale_vi": "I034 có tán dù nền trắng ngà phủ nhiều chấm bi nhỏ màu đỏ, xanh dương, xanh lá và các màu khác.",
+      "top5": {
+        "tfidf": [
+          {
+            "rank": 1,
+            "id": "I034",
+            "score": 0.5157485528255294,
+            "is_relevant": true,
+            "category_vi": "Dù",
+            "caption_vi": "Dù có tán nền sáng phủ chấm bi nhỏ nhiều màu, nan sẫm và tay cầm màu nhạt có dây đeo."
+          },
+          {
+            "rank": 2,
+            "id": "I025",
+            "score": 0.22199430867663678,
+            "is_relevant": false,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút nền xám sẫm, có khóa kéo đen và các chấm tròn lớn nhiều màu."
+          },
+          {
+            "rank": 3,
+            "id": "I002",
+            "score": 0.17721853397253176,
+            "is_relevant": false,
+            "category_vi": "Bình nước",
+            "caption_vi": "Bình nước xanh dương dáng trụ cao, nắp cùng màu. Dọc thân có chữ WIKIMANIA SINGAPORE và họa tiết nhỏ nhiều màu."
+          },
+          {
+            "rank": 4,
+            "id": "I021",
+            "score": 0.13381430930613286,
+            "is_relevant": false,
+            "category_vi": "Hộp bút",
+            "caption_vi": "Hộp bút vải nền xanh đậm, có họa tiết đồ dùng học tập nhiều màu và khóa kéo đỏ."
+          },
+          {
+            "rank": 5,
+            "id": "I014",
+            "score": 0.11549814479024545,
+            "is_relevant": false,
+            "category_vi": "Balo",
+            "caption_vi": "Balo có nửa trên in họa tiết nhiều màu trên nền sẫm, nửa dưới là túi nâu chần chỉ hình thoi."
+          }
+        ],
+        "siglip2": [
+          {
+            "rank": 1,
+            "id": "I034",
+            "score": 0.16009050607681274,
+            "is_relevant": true,
+            "category_vi": "Dù",
+            "caption_vi": "Dù có tán nền sáng phủ chấm bi nhỏ nhiều màu, nan sẫm và tay cầm màu nhạt có dây đeo."
+          },
+          {
+            "rank": 2,
+            "id": "I038",
+            "score": 0.07020273804664612,
+            "is_relevant": false,
+            "category_vi": "Dù",
+            "caption_vi": "Dù có tán xanh dương trơn, mặt trong có nan màu bạc tỏa ra từ trục giữa."
+          },
+          {
+            "rank": 3,
+            "id": "I040",
+            "score": 0.06035168096423149,
+            "is_relevant": false,
+            "category_vi": "Dù",
+            "caption_vi": "Dù có tán trong suốt, thấy rõ các đường nan và viền mảnh quanh mép tán."
+          },
+          {
+            "rank": 4,
+            "id": "I033",
+            "score": 0.05881061032414436,
+            "is_relevant": false,
+            "category_vi": "Dù",
+            "caption_vi": "Dù có tán màu cam trơn, các múi cùng màu, chính giữa có một chóp nhỏ."
+          },
+          {
+            "rank": 5,
+            "id": "I031",
+            "score": 0.05482843518257141,
+            "is_relevant": false,
+            "category_vi": "Dù",
+            "caption_vi": "Dù đỏ trơn, cán dài màu nâu và có đầu nhọn nhô lên ở đỉnh tán."
+          }
+        ]
+      },
+      "query_ms": {
+        "tfidf": 7.636800000909716,
+        "siglip2": 459.45570000912994
+      }
+    },
+    {
+      "query_id": "Q09",
+      "category_vi": "Sổ tay",
+      "query_vi": "sổ tay bìa đen có dây thun và miếng lego màu đỏ gắn ở góc",
+      "relevant_ids": [
+        "I044"
+      ],
+      "rationale_vi": "I044 có bìa đen, dây thun đen dọc mép phải và miếng LEGO đỏ có núm nổi ở góc dưới bên trái.",
+      "top5": {
+        "tfidf": [
+          {
+            "rank": 1,
+            "id": "I044",
+            "score": 0.47229212325266845,
+            "is_relevant": true,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ tay bìa đen có dây thun đen, hình nhân vật LEGO và một miếng gạch LEGO đỏ nổi ở góc dưới bên trái."
+          },
+          {
+            "rank": 2,
+            "id": "I048",
+            "score": 0.36966580323127995,
+            "is_relevant": false,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ tay bìa đen có dây thun và hai nhãn dán tròn trên bìa, một nhãn đen trắng và một nhãn màu cam."
+          },
+          {
+            "rank": 3,
+            "id": "I041",
+            "score": 0.3117291701310729,
+            "is_relevant": false,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ tay bìa đỏ trơn, có dây thun đỏ chạy dọc bìa và dây đánh dấu trang cùng màu."
+          },
+          {
+            "rank": 4,
+            "id": "I046",
+            "score": 0.3018283947861506,
+            "is_relevant": false,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ tay bìa đỏ, có dây thun hồng gắn mặt trang trí kim loại hình quả anh đào."
+          },
+          {
+            "rank": 5,
+            "id": "I042",
+            "score": 0.281835553074233,
+            "is_relevant": false,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ tay bìa sẫm màu có dây thun đen, mép giấy ngả vàng và dây đánh dấu trang."
+          }
+        ],
+        "siglip2": [
+          {
+            "rank": 1,
+            "id": "I044",
+            "score": 0.1988416612148285,
+            "is_relevant": true,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ tay bìa đen có dây thun đen, hình nhân vật LEGO và một miếng gạch LEGO đỏ nổi ở góc dưới bên trái."
+          },
+          {
+            "rank": 2,
+            "id": "I042",
+            "score": 0.1269473284482956,
+            "is_relevant": false,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ tay bìa sẫm màu có dây thun đen, mép giấy ngả vàng và dây đánh dấu trang."
+          },
+          {
+            "rank": 3,
+            "id": "I041",
+            "score": 0.10656951367855072,
+            "is_relevant": false,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ tay bìa đỏ trơn, có dây thun đỏ chạy dọc bìa và dây đánh dấu trang cùng màu."
+          },
+          {
+            "rank": 4,
+            "id": "I048",
+            "score": 0.07290059328079224,
+            "is_relevant": false,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ tay bìa đen có dây thun và hai nhãn dán tròn trên bìa, một nhãn đen trắng và một nhãn màu cam."
+          },
+          {
+            "rank": 5,
+            "id": "I047",
+            "score": 0.06530414521694183,
+            "is_relevant": false,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ bìa đỏ có gáy lò xo đen ở cạnh trái, giữa bìa có mảng trắng in chữ LIVE A CREATIVE LIFE."
+          }
+        ]
+      },
+      "query_ms": {
+        "tfidf": 3.48620000295341,
+        "siglip2": 561.7392999702133
+      }
+    },
+    {
+      "query_id": "Q10",
+      "category_vi": "Sổ tay",
+      "query_vi": "cuốn sổ bìa màu đỏ có dây thun buộc dọc",
+      "relevant_ids": [
+        "I041",
+        "I046"
+      ],
+      "rationale_vi": "I041 có bìa đỏ và dây thun đỏ chạy dọc gần mép bìa. I046 có bìa đỏ và dây thun hồng chạy dọc, kèm móc trang trí.",
+      "top5": {
+        "tfidf": [
+          {
+            "rank": 1,
+            "id": "I041",
+            "score": 0.3556603031063405,
+            "is_relevant": true,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ tay bìa đỏ trơn, có dây thun đỏ chạy dọc bìa và dây đánh dấu trang cùng màu."
+          },
+          {
+            "rank": 2,
+            "id": "I046",
+            "score": 0.2796819760667965,
+            "is_relevant": true,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ tay bìa đỏ, có dây thun hồng gắn mặt trang trí kim loại hình quả anh đào."
+          },
+          {
+            "rank": 3,
+            "id": "I042",
+            "score": 0.25387380210324223,
+            "is_relevant": false,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ tay bìa sẫm màu có dây thun đen, mép giấy ngả vàng và dây đánh dấu trang."
+          },
+          {
+            "rank": 4,
+            "id": "I045",
+            "score": 0.22387438948910712,
+            "is_relevant": false,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ tay bìa xanh dương đậm có dây thun dọc mép phải, chữ nhỏ và biểu tượng lượn sóng màu trắng ở góc dưới bên trái."
+          },
+          {
+            "rank": 5,
+            "id": "I048",
+            "score": 0.21312368602582746,
+            "is_relevant": false,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ tay bìa đen có dây thun và hai nhãn dán tròn trên bìa, một nhãn đen trắng và một nhãn màu cam."
+          }
+        ],
+        "siglip2": [
+          {
+            "rank": 1,
+            "id": "I041",
+            "score": 0.1441325694322586,
+            "is_relevant": true,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ tay bìa đỏ trơn, có dây thun đỏ chạy dọc bìa và dây đánh dấu trang cùng màu."
+          },
+          {
+            "rank": 2,
+            "id": "I046",
+            "score": 0.11515584588050842,
+            "is_relevant": true,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ tay bìa đỏ, có dây thun hồng gắn mặt trang trí kim loại hình quả anh đào."
+          },
+          {
+            "rank": 3,
+            "id": "I050",
+            "score": 0.11456108838319778,
+            "is_relevant": false,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ gáy lò xo đen dọc cạnh trái, bìa đỏ gần như trơn và có chữ Cervantes màu trắng ở góc dưới bên phải."
+          },
+          {
+            "rank": 4,
+            "id": "I042",
+            "score": 0.09713742882013321,
+            "is_relevant": false,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ tay bìa sẫm màu có dây thun đen, mép giấy ngả vàng và dây đánh dấu trang."
+          },
+          {
+            "rank": 5,
+            "id": "I045",
+            "score": 0.08740010112524033,
+            "is_relevant": false,
+            "category_vi": "Sổ tay",
+            "caption_vi": "Sổ tay bìa xanh dương đậm có dây thun dọc mép phải, chữ nhỏ và biểu tượng lượn sóng màu trắng ở góc dưới bên trái."
+          }
+        ]
+      },
+      "query_ms": {
+        "tfidf": 16.948500007856637,
+        "siglip2": 4220.03849997418
+      }
+    }
+  ]
+}

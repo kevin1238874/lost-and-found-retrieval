@@ -1,0 +1,72 @@
+[
+  {
+    "query_id": "Q01",
+    "category_vi": "Bình nước",
+    "query_vi": "bình nước xanh dương trong suốt có vạch chia",
+    "relevant_ids": ["I003"],
+    "rationale_vi": "I003 có thân xanh dương trong suốt và vạch chia dung tích màu trắng dọc thân."
+  },
+  {
+    "query_id": "Q02",
+    "category_vi": "Bình nước",
+    "query_vi": "bình nước nhựa trong suốt có ống hút bên trong",
+    "relevant_ids": ["I007", "I008"],
+    "rationale_vi": "I007 có thân nhựa xanh lá trong và thấy rõ ống hút xanh. I008 có thân nhựa hồng trong và thấy ống hút màu nhạt kéo xuống gần đáy."
+  },
+  {
+    "query_id": "Q03",
+    "category_vi": "Balo",
+    "query_vi": "balo kẻ ô vuông màu đỏ xám đen",
+    "relevant_ids": ["I018"],
+    "rationale_vi": "I018 có họa tiết ô vuông xen kẽ màu đỏ, xám và đen trên mặt balo."
+  },
+  {
+    "query_id": "Q04",
+    "category_vi": "Balo",
+    "query_vi": "cặp màu xanh lá phối đen có hai dây đai khóa cài ngang mặt trước",
+    "relevant_ids": ["I016"],
+    "rationale_vi": "I016 có mặt trước xanh lá, viền đen và hai dây đai đen có khóa cài chạy ngang mặt trước."
+  },
+  {
+    "query_id": "Q05",
+    "category_vi": "Hộp bút",
+    "query_vi": "túi đựng bút bằng nhựa trong suốt có khóa kéo màu xanh dương",
+    "relevant_ids": ["I027"],
+    "rationale_vi": "I027 là túi nhựa trong suốt có đường khóa kéo xanh dương ở mép trên."
+  },
+  {
+    "query_id": "Q06",
+    "category_vi": "Hộp bút",
+    "query_vi": "bóp viết màu xanh đậm phối cam có chữ STAR màu đỏ ở giữa",
+    "relevant_ids": ["I028"],
+    "rationale_vi": "I028 có thân xanh đậm, dải cam phía trên và chữ STAR màu đỏ ở giữa mặt trước."
+  },
+  {
+    "query_id": "Q07",
+    "category_vi": "Dù",
+    "query_vi": "ô màu đỏ có tay cầm móc cong",
+    "relevant_ids": ["I031", "I032"],
+    "rationale_vi": "I031 là ô đỏ đang mở với tay cầm gỗ cong. I032 là ô đỏ gấp lại có tay cầm móc cong màu đỏ."
+  },
+  {
+    "query_id": "Q08",
+    "category_vi": "Dù",
+    "query_vi": "dù nền trắng có chấm bi nhỏ nhiều màu",
+    "relevant_ids": ["I034"],
+    "rationale_vi": "I034 có tán dù nền trắng ngà phủ nhiều chấm bi nhỏ màu đỏ, xanh dương, xanh lá và các màu khác."
+  },
+  {
+    "query_id": "Q09",
+    "category_vi": "Sổ tay",
+    "query_vi": "sổ tay bìa đen có dây thun và miếng lego màu đỏ gắn ở góc",
+    "relevant_ids": ["I044"],
+    "rationale_vi": "I044 có bìa đen, dây thun đen dọc mép phải và miếng LEGO đỏ có núm nổi ở góc dưới bên trái."
+  },
+  {
+    "query_id": "Q10",
+    "category_vi": "Sổ tay",
+    "query_vi": "cuốn sổ bìa màu đỏ có dây thun buộc dọc",
+    "relevant_ids": ["I041", "I046"],
+    "rationale_vi": "I041 có bìa đỏ và dây thun đỏ chạy dọc gần mép bìa. I046 có bìa đỏ và dây thun hồng chạy dọc, kèm móc trang trí."
+  }
+]
