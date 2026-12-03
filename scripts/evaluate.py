@@ -1,3 +1,4 @@
+import argparse
 import json
 import sys
 from dataclasses import asdict
@@ -10,9 +11,8 @@ if not __package__:
 
 from src.dataset import DEFAULT_DATASET_DIR, PROJECT_ROOT, load_dataset
 from src.evaluation_data import METHOD_LABELS, RESULTS_PATH, load_ground_truth
+from src.metrics import ndcg_at_k
 from src.retrieval import SearchResult
-from src.siglip2_retriever import SIGLIP2_MODEL_ID, Siglip2Retriever
-from src.tfidf_retriever import TfidfRetriever
 
 
 def serialize_result(result: SearchResult, relevant_ids: set[str]) -> dict:
@@ -37,6 +37,25 @@ def save_report(report: dict) -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Đánh giá các phương pháp truy xuất.")
+    parser.add_argument("--from-results", action="store_true", help="Tính lại NDCG@5 từ kết quả top 5 đã lưu.")
+    args = parser.parse_args()
+    if args.from_results:
+        report = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+        for method, metric in report["metrics"].items():
+            scores = [
+                ndcg_at_k([row["is_relevant"] for row in query["top5"][method]], len(query["relevant_ids"]))
+                for query in report["queries"]
+            ]
+            metric["ndcg_at_5"] = sum(scores) / len(scores)
+        save_report(report)
+        for method, metric in report["metrics"].items():
+            print(f"{METHOD_LABELS[method]}: NDCG@5 = {metric['ndcg_at_5']:.4f}")
+        return
+
+    from src.siglip2_retriever import SIGLIP2_MODEL_ID, Siglip2Retriever
+    from src.tfidf_retriever import TfidfRetriever
+
     queries = load_ground_truth()
     items = load_dataset()
     siglip2 = Siglip2Retriever(items)
@@ -47,6 +66,7 @@ def main() -> None:
     siglip2.load_model()
 
     hits = dict.fromkeys(retrievers, 0)
+    ndcg_sum = dict.fromkeys(retrievers, 0.0)
     total_query_ms = dict.fromkeys(retrievers, 0.0)
     query_results = []
     for query in queries:
@@ -59,6 +79,7 @@ def main() -> None:
             query_ms[method] = (perf_counter() - start) * 1000
             top5[method] = [serialize_result(result, relevant_ids) for result in results]
             hits[method] += int(any(row["is_relevant"] for row in top5[method]))
+            ndcg_sum[method] += ndcg_at_k([row["is_relevant"] for row in top5[method]], len(relevant_ids))
             total_query_ms[method] += query_ms[method]
         query_results.append({**asdict(query), "top5": top5, "query_ms": query_ms})
 
@@ -67,6 +88,7 @@ def main() -> None:
         method: {
             "hits": hits[method],
             "hit_at_5": hits[method] / num_queries,
+            "ndcg_at_5": ndcg_sum[method] / num_queries,
             "mean_query_ms": total_query_ms[method] / num_queries,
         }
         for method in retrievers
@@ -81,13 +103,13 @@ def main() -> None:
         }
     )
 
-    print(f"\n{'Phương pháp':<14} {'Số câu đúng':>12} {'Hit@5':>9} {'TB ms/câu':>12}")
-    print("-" * 50)
+    print(f"\n{'Phương pháp':<14} {'Số câu đúng':>12} {'Hit@5':>9} {'NDCG@5':>9} {'TB ms/câu':>12}")
+    print("-" * 60)
     for method, metric in metrics.items():
         hit_count = f"{metric['hits']}/{num_queries}"
         print(
             f"{METHOD_LABELS[method]:<14} {hit_count:>12} "
-            f"{metric['hit_at_5']:>9.0%} {metric['mean_query_ms']:>12.2f}"
+            f"{metric['hit_at_5']:>9.0%} {metric['ndcg_at_5']:>9.4f} {metric['mean_query_ms']:>12.2f}"
         )
     print(f"\nKết quả chi tiết tại {RESULTS_PATH}")
 

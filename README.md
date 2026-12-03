@@ -82,17 +82,17 @@ Cả hai cách đều cho 50 bản ghi dữ liệu và 14 cột. Dòng tiêu đ�
 
 | Đường dẫn | Nội dung |
 | --- | --- |
-| `app.py` | Giao diện demo Streamlit. |
+| `app.py` | Giao diện tìm kiếm Streamlit. |
 | `requirements.txt` | Các thư viện Python cần cài. |
 | `src/` | Đọc dữ liệu, truy vấn TF-IDF và SigLIP 2. |
 | `scripts/` | Tính trước vectơ ảnh và chạy đánh giá. |
-| `evaluation/` | Truy vấn, đáp án, kết quả, báo cáo và truy vấn mẫu cho demo. |
+| `evaluation/` | Truy vấn, đáp án, kết quả và báo cáo đánh giá. |
 | `artifacts/` | Ma trận vectơ ảnh SigLIP 2 đã tính trước. |
 | `data/` | Bộ dữ liệu ảnh và thông tin nguồn. |
 
 ## Cài đặt và chạy trên Windows (PowerShell)
 
-Chạy các lệnh từ thư mục gốc của repo. Lần đánh giá dùng Python 3.11.9 trong `.venv` trên Windows.
+Chạy các lệnh từ thư mục gốc của repo. Lần đánh giá mới nhất dùng Python 3.11 trong môi trường Conda `.conda` trên Windows.
 
 1. Tạo môi trường ảo bằng Python 3.11, cài PyTorch bản CPU và các thư viện của dự án.
 
@@ -121,7 +121,7 @@ Chạy các lệnh từ thư mục gốc của repo. Lần đánh giá dùng Pyt
    python scripts/evaluate.py
    ```
 
-4. Mở giao diện demo gồm hai hàng, mỗi hàng 5 ảnh.
+4. Mở giao diện tìm kiếm gồm hai hàng, mỗi hàng 5 ảnh.
 
    ```powershell
    streamlit run app.py
@@ -132,30 +132,22 @@ Chạy các lệnh từ thư mục gốc của repo. Lần đánh giá dùng Pyt
 1. Viết **10 truy vấn tự nhiên bằng tiếng Việt** theo những gì chủ đồ có thể nhớ, chẳng hạn màu sắc, quai, khóa, họa tiết hoặc chữ trên món đồ. Ví dụ *“bình nước xanh dương trong suốt có vạch chia”*.
 2. Với từng truy vấn, **xem toàn bộ 50 ảnh**, ghi **tất cả ID phù hợp** và chốt đáp án **trước khi chạy** hai phương pháp.
 3. Chạy cả hai phương pháp trên cùng 10 truy vấn và lưu **top 5 theo đúng thứ hạng** của từng phương pháp cho từng câu.
-4. Tính **Hit@5** riêng cho mỗi phương pháp bằng `(số câu có ít nhất một ID đúng trong top 5) / 10`.
+4. Tính **Hit@5** riêng cho mỗi phương pháp bằng `(số câu có ít nhất một ID đúng trong top 5) / 10`. Tính **NDCG@5** cho từng truy vấn bằng DCG@5 / IDCG@5, với độ liên quan nhị phân (ảnh thuộc đáp án là 1, ảnh khác là 0), trọng số ở hạng `i` là `1 / log2(i + 1)`. IDCG dùng tối đa 5 ảnh đúng; kết quả chung là trung bình trên 10 truy vấn.
 5. Chọn **một trường hợp xử lý chưa tốt**. Đối chiếu các ảnh trả về với đáp án và giải thích dựa trên kết quả thực tế.
 
 ## Kết quả đánh giá thực tế
 
-| Phương pháp | Số câu đúng | Hit@5 | Thời gian trung bình (ms/câu) |
-| --- | ---: | ---: | ---: |
-| TF-IDF (`caption_vi`) | 10/10 | 100% | 31.4 |
-| SigLIP 2 (`google/siglip2-base-patch16-224`, CPU) | 10/10 | 100% | 946.2 |
+| Phương pháp | Số câu đúng | Hit@5 | NDCG@5 | Thời gian trung bình (ms/câu) |
+| --- | ---: | ---: | ---: | ---: |
+| TF-IDF (`caption_vi`) | 10/10 | 100% | 0.9463 | 1.69 |
+| SigLIP 2 (`google/siglip2-base-patch16-224`, CPU) | 10/10 | 100% | 1.0000 | 71.79 |
+
+NDCG@5 và thời gian được đo khi chạy lại cả hai phương pháp trong môi trường Conda `.conda` trên CPU. TF-IDF đạt Hit@5 cho mọi câu nhưng NDCG@5 thấp hơn vì một số đáp án ở vị trí thấp hoặc không nằm trong top 5. Có thể tính lại từ kết quả đã lưu bằng `python scripts/evaluate.py --from-results`.
 
 Ở `Q07` (*“ô màu đỏ có tay cầm móc cong”*), TF-IDF xếp đáp án `I032` hạng 1, đáp án `I031` hạng 16/50 và balo đỏ `I020` hạng 4. Truy vấn dùng “ô”, còn mô tả của `I031` dùng “dù” và thiếu “tay cầm”, “cong”. SigLIP 2 xếp được cả `I031` và `I032` ở hạng 1–2, với cả 5 ảnh đều thuộc nhóm Dù. [Báo cáo và phân tích](evaluation/evaluation_report.md) · [Kết quả top 5 dạng JSON](evaluation/results_top5.json)
-
-## Kịch bản demo 5 phút
-
-| Thời lượng | Nội dung |
-| --- | --- |
-| 1 phút | **`Q09` · Câu làm tốt.** Nhập “sổ tay bìa đen có dây thun và miếng lego màu đỏ gắn ở góc” và chỉ ra `I044` đứng hạng 1 ở cả hai hàng. |
-| 2 phút | **`Q07` · Câu còn hạn chế.** Nhập “ô màu đỏ có tay cầm móc cong” và đối chiếu thứ hạng của `I031`, `I032` giữa hai phương pháp. |
-| 2 phút | **Sửa trực tiếp tại lớp.** Đổi “ô trong suốt có cán cong” thành “dù nhựa trong suốt có tay cầm cong màu trắng”. Quan sát `I039` từ hạng 2 lên hạng 1 ở TF-IDF và vào hạng 3 ở SigLIP 2. |
-
-Hai phiên bản của câu sửa tại lớp nằm **ngoài 10 câu dùng để tính Hit@5**.
 
 ## Trạng thái hiện tại
 
 - Đã triển khai TF-IDF và SigLIP 2 trên CPU cho bộ dữ liệu 50 ảnh bản 2.
 - Đã tính trước 50 vectơ ảnh và lưu kết quả đánh giá thực tế trên 10 truy vấn đã chốt cùng đáp án.
-- Đã triển khai giao diện demo Streamlit với hai hàng kết quả và chuẩn bị kịch bản trình bày 5 phút.
+- Đã triển khai giao diện Streamlit với hai hàng kết quả.

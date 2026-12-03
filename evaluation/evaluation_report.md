@@ -2,12 +2,14 @@
 
 ## Kết quả trên 10 truy vấn
 
-Hit@5 là tỷ lệ câu có ít nhất một ảnh đúng trong 5 kết quả đầu. Các số đo dưới đây lấy từ lần chạy trên CPU bằng Windows và Python 3.11.9. Ma trận vectơ ảnh SigLIP 2 được tính trước có kích thước `(50, 768)`, tương ứng 50 ảnh, mỗi ảnh có 768 chiều. [Kết quả đánh giá chi tiết](results_top5.json)
+Hit@5 là tỷ lệ câu có ít nhất một ảnh đúng trong 5 kết quả đầu. Các số đo dưới đây lấy từ lần chạy trên CPU bằng Windows và Python 3.11 trong môi trường Conda `.conda`. Ma trận vectơ ảnh SigLIP 2 được tính trước có kích thước `(50, 768)`, tương ứng 50 ảnh, mỗi ảnh có 768 chiều. [Kết quả đánh giá chi tiết](results_top5.json)
 
-| Phương pháp | Số câu đúng | Hit@5 | Thời gian trung bình (ms/câu) |
-| --- | ---: | ---: | ---: |
-| TF-IDF (`caption_vi`) | 10/10 | 100% | 31.4 |
-| SigLIP 2 (`google/siglip2-base-patch16-224`, CPU) | 10/10 | 100% | 946.2 |
+| Phương pháp | Số câu đúng | Hit@5 | NDCG@5 | Thời gian trung bình (ms/câu) |
+| --- | ---: | ---: | ---: | ---: |
+| TF-IDF (`caption_vi`) | 10/10 | 100% | 0.9463 | 1.69 |
+| SigLIP 2 (`google/siglip2-base-patch16-224`, CPU) | 10/10 | 100% | 1.0000 | 71.79 |
+
+NDCG@5 dùng độ liên quan nhị phân, lấy trung bình trên 10 truy vấn. Các số đo được ghi nhận khi chạy lại cả hai phương pháp trên CPU.
 
 ## Thứ hạng của từng truy vấn
 
