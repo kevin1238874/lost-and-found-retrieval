@@ -1,6 +1,6 @@
 # Tìm đồ thất lạc bằng mô tả tiếng Việt
 
-Bài lab môn CS336 – Truy vấn thông tin, Trường Đại học Công nghệ Thông tin (UIT).
+Bài thực hành môn CS336.R12 – Truy vấn thông tin đa phương tiện, Trường Đại học Công nghệ Thông tin (UIT).
 
 ## Thành viên nhóm
 
@@ -84,7 +84,7 @@ Cả hai cách đều cho 50 bản ghi dữ liệu và 14 cột. Dòng tiêu đ�
 | --- | --- |
 | `app.py` | Giao diện tìm kiếm Streamlit. |
 | `requirements.txt` | Các thư viện Python cần cài. |
-| `src/` | Đọc dữ liệu, truy vấn TF-IDF và SigLIP 2. |
+| `src/` | Đọc dữ liệu, truy vấn TF-IDF, SigLIP 2 và độ đo NDCG@5. |
 | `scripts/` | Tính trước vectơ ảnh và chạy đánh giá. |
 | `evaluation/` | Truy vấn, đáp án, kết quả và báo cáo đánh giá. |
 | `artifacts/` | Ma trận vectơ ảnh SigLIP 2 đã tính trước. |
@@ -92,9 +92,16 @@ Cả hai cách đều cho 50 bản ghi dữ liệu và 14 cột. Dòng tiêu đ�
 
 ## Cài đặt và chạy trên Windows (PowerShell)
 
-Chạy các lệnh từ thư mục gốc của repo. Lần đánh giá mới nhất dùng Python 3.11 trong môi trường Conda `.conda` trên Windows.
+Yêu cầu **Python 3.11** trên Windows. Lần đánh giá mới nhất trong repo chạy bằng Python 3.11 trên CPU (Conda `.conda`); hướng dẫn dưới đây dùng `.venv` tiêu chuẩn và cho cùng kết quả thứ hạng.
 
-1. Tạo môi trường ảo bằng Python 3.11, cài PyTorch bản CPU và các thư viện của dự án.
+1. Tải mã nguồn về máy (nếu chưa có) và mở PowerShell tại thư mục gốc của repo.
+
+   ```powershell
+   git clone https://github.com/kevin1238874/lost-and-found-retrieval.git
+   cd lost-and-found-retrieval
+   ```
+
+2. Tạo môi trường ảo `.venv`, cài PyTorch bản CPU trước rồi cài các thư viện trong `requirements.txt`.
 
    ```powershell
    py -3.11 -m venv .venv
@@ -103,28 +110,32 @@ Chạy các lệnh từ thư mục gốc của repo. Lần đánh giá mới nh�
    python -m pip install -r requirements.txt
    ```
 
-2. Tính trước 50 vectơ ảnh SigLIP 2. Lệnh lưu ma trận `(50, 768)` vào `artifacts/siglip2_image_embeddings.npz` hoặc dùng lại tệp nếu đã có.
+   - Nếu máy không có lệnh `py`, thay dòng đầu bằng `python -m venv .venv`.
+   - Nếu PowerShell chặn chạy `Activate.ps1` (lỗi *ExecutionPolicy*), chạy `Set-ExecutionPolicy -Scope Process Bypass` rồi kích hoạt lại, hoặc gọi trực tiếp `.\.venv\Scripts\python.exe` và `.\.venv\Scripts\streamlit.exe`.
+
+3. Mở giao diện tìm kiếm gồm hai hàng, mỗi hàng 5 ảnh. File vectơ ảnh `artifacts/siglip2_image_embeddings.npz` đã có sẵn trong repo nên không cần tính trước lại.
 
    ```powershell
-   python scripts/precompute_siglip2.py
+   streamlit run app.py
    ```
 
-   Nếu gặp lỗi mạng CDN khi tải mô hình lần đầu từ Hugging Face trên Windows, đặt biến môi trường sau trong cùng cửa sổ PowerShell, rồi chạy lại lệnh trên.
+   Lần đầu chạy `streamlit run app.py` hoặc `python scripts/evaluate.py`, máy cần kết nối Internet để tải trọng số `google/siglip2-base-patch16-224` từ Hugging Face. Nếu gặp lỗi mạng CDN trên Windows, đặt biến môi trường sau trong cùng cửa sổ PowerShell rồi chạy lại:
 
    ```powershell
    $env:HF_HUB_DISABLE_XET = "1"
    ```
 
-3. Chạy đánh giá trên 10 truy vấn. Lệnh lưu thứ hạng và số đo vào `evaluation/results_top5.json`.
+4. *(Tùy chọn)* Chạy lại đánh giá hoặc tạo lại dữ liệu dẫn xuất:
 
    ```powershell
+   # Chạy lại cả hai phương pháp trên 10 truy vấn và cập nhật evaluation/results_top5.json
    python scripts/evaluate.py
-   ```
 
-4. Mở giao diện tìm kiếm gồm hai hàng, mỗi hàng 5 ảnh.
+   # Tính lại NDCG@5 trực tiếp từ results_top5.json mà không cần nạp lại SigLIP 2
+   python scripts/evaluate.py --from-results
 
-   ```powershell
-   streamlit run app.py
+   # Chỉ cần chạy khi muốn tạo lại ma trận (50, 768) vectơ ảnh từ đầu
+   python scripts/precompute_siglip2.py --force
    ```
 
 ## Quy trình đánh giá
